@@ -11,6 +11,35 @@
 
 This repository contains our Software Quality Assurance project for Fall 2026. Using the provided KubeSec codebase, our team will implement automated fuzz testing, forensic instrumentation, and continuous integration through GitHub Actions.
 
+## Automated Fuzz Testing
+
+The objective of fuzz testing is to identify potential software defects by automatically executing selected functions with randomized, boundary-case, and unexpected inputs.
+
+### Selected Functions
+
+Ten functions were selected from `scanner.py` and `parser.py` because they perform input validation, recursive data processing, and YAML document manipulation.
+
+| File | Function | Testing Focus |
+|---|---|---|
+| `scanner.py` | `isValidUserName()` | Username validation |
+| `scanner.py` | `isValidPasswordName()` | Password-name validation |
+| `scanner.py` | `isValidKey()` | Key-name recognition |
+| `scanner.py` | `checkIfValidSecret()` | Secret-value validation |
+| `scanner.py` | `checkIfValidKeyValue()` | Certificate and key recognition |
+| `parser.py` | `keyMiner()` | Nested value and path discovery |
+| `parser.py` | `getKeyRecursively()` | Recursive key extraction and depth tracking |
+| `parser.py` | `getValuesRecursively()` | Recursive value extraction |
+| `parser.py` | `getValsFromKey()` | Extraction of values associated with matching keys |
+| `parser.py` | `getSingleDict4MultiDocs()` | Multi-document YAML merging |
+
+### Testing Methodology
+
+The automated fuzzing program will generate randomized inputs and targeted edge cases for each selected function. Testing will include strings, empty values, unexpected data types, nested dictionaries, lists, and multiple YAML document structures.
+
+Function outputs will be evaluated against expected behavior and relevant properties. Unexpected exceptions and incorrect outputs will be recorded for further investigation.
+
+The fuzzing program will also be integrated into GitHub Actions to support automated execution and continuous integration.
+
 ## Original Project
 
 The original KubeSec project documentation is included below.
