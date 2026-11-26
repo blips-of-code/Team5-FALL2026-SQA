@@ -1,0 +1,23 @@
+
+SQA FUZZ TESTING SUMMARY
+===========================================================================
+Random seed: 42
+Total test cases: 1084
+Functions tested: 10
+
+isValidUserName                PASS: 119  FAIL:   0  EXCEPTION:   0
+isValidPasswordName            PASS: 112  FAIL:   0  EXCEPTION:   0
+isValidKey                     PASS: 108  FAIL:   0  EXCEPTION:   0
+checkIfValidSecret             PASS: 115  FAIL:   0  EXCEPTION:   0
+checkIfValidKeyValue           PASS: 108  FAIL:   0  EXCEPTION:   0
+keyMiner                       PASS: 102  FAIL:   0  EXCEPTION:   0
+getKeyRecursively              PASS:   7  FAIL:  98  EXCEPTION:   0
+getValuesRecursively           PASS: 104  FAIL:   0  EXCEPTION:   0
+getValsFromKey                 PASS:   3  FAIL: 102  EXCEPTION:   0
+getSingleDict4MultiDocs        PASS: 105  FAIL:   0  EXCEPTION:   1
+===========================================================================
+Passed: 883
+Failed checks: 200
+Exceptions: 1
+Total findings requiring review: 201
+Results saved to: fuzz-results

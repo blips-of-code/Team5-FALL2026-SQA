@@ -1,0 +1,19 @@
+BUG-01: Incorrect sibling key depth
+Input: {'a': {'child': 1}, 'b': 2}
+Expected: [('a', 0), ('child', 1), ('b', 0)]
+Actual: [('a', 0), ('child', 1), ('b', 1)]
+
+BUG-02: Missing keys associated with lists
+Input: {'items': [1, 2, 3]}
+Expected: [('items', 0)]
+Actual: []
+
+BUG-03: Missing nested matching keys
+Input: {'name': {'name': 'nested'}}
+Expected: [{'name': 'nested'}, 'nested']
+Actual: [{'name': 'nested'}]
+
+BUG-04: Empty YAML list exception
+Input: [[]]
+Expected: {}
+Actual: IndexError list index out of range
