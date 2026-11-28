@@ -1,0 +1,72 @@
+2026-11-28T13:21:37-0600 DEBUG component=scanner function=isValidUserName event=validation_started input_type=str
+2026-11-28T13:21:37-0600 INFO component=scanner function=isValidUserName event=validation_completed outcome=accepted
+2026-11-28T13:21:37-0600 DEBUG component=scanner function=isValidPasswordName event=validation_started input_type=str
+2026-11-28T13:21:37-0600 INFO component=scanner function=isValidPasswordName event=validation_completed outcome=accepted
+2026-11-28T13:21:37-0600 DEBUG component=scanner function=isValidKey event=validation_started input_type=str
+2026-11-28T13:21:37-0600 INFO component=scanner function=isValidKey event=validation_completed outcome=accepted
+2026-11-28T13:21:37-0600 DEBUG component=scanner function=checkIfValidSecret event=secret_validation_started input_type=str
+2026-11-28T13:21:37-0600 INFO component=scanner function=checkIfValidSecret event=secret_validation_completed outcome=accepted
+2026-11-28T13:21:37-0600 DEBUG component=scanner function=checkIfValidKeyValue event=key_value_validation_started input_type=str
+2026-11-28T13:21:37-0600 INFO component=scanner function=checkIfValidKeyValue event=key_value_validation_completed outcome=rejected
+2026-11-28T13:21:37-0600 DEBUG component=parser function=keyMiner event=key_search_started container_type=dict target_type=str
+2026-11-28T13:21:37-0600 DEBUG component=parser function=keyMiner event=key_search_started container_type=dict target_type=str
+2026-11-28T13:21:37-0600 DEBUG component=parser function=keyMiner event=key_search_started container_type=str target_type=str
+2026-11-28T13:21:37-0600 INFO component=parser function=keyMiner event=key_search_match outcome=found
+2026-11-28T13:21:37-0600 INFO component=parser function=keyMiner event=key_search_match outcome=found
+2026-11-28T13:21:37-0600 INFO component=parser function=keyMiner event=key_search_match outcome=found
+2026-11-28T13:21:37-0600 DEBUG component=parser function=getKeyRecursively event=recursive_key_collection_started input_type=dict depth=0
+2026-11-28T13:21:37-0600 DEBUG component=parser function=getKeyRecursively event=recursive_key_collection_started input_type=dict depth=1
+2026-11-28T13:21:37-0600 INFO component=parser function=getKeyRecursively event=recursive_key_collection_completed collected_count=2
+2026-11-28T13:21:37-0600 DEBUG component=parser function=getKeyRecursively event=recursive_key_collection_started input_type=dict depth=2
+2026-11-28T13:21:37-0600 INFO component=parser function=getKeyRecursively event=recursive_key_collection_completed collected_count=4
+2026-11-28T13:21:37-0600 INFO component=parser function=getKeyRecursively event=recursive_key_collection_completed collected_count=4
+2026-11-28T13:21:37-0600 DEBUG component=parser function=getValuesRecursively event=recursive_value_collection input_type=dict
+2026-11-28T13:21:37-0600 DEBUG component=parser function=getValuesRecursively event=recursive_value_collection input_type=dict
+2026-11-28T13:21:37-0600 DEBUG component=parser function=getValuesRecursively event=recursive_value_collection input_type=str
+2026-11-28T13:21:37-0600 INFO component=parser function=getValuesRecursively event=value_yielded value_type=str
+2026-11-28T13:21:37-0600 DEBUG component=parser function=getValuesRecursively event=recursive_value_collection input_type=list
+2026-11-28T13:21:37-0600 DEBUG component=parser function=getValuesRecursively event=recursive_value_collection input_type=dict
+2026-11-28T13:21:37-0600 DEBUG component=parser function=getValuesRecursively event=recursive_value_collection input_type=str
+2026-11-28T13:21:37-0600 INFO component=parser function=getValuesRecursively event=value_yielded value_type=str
+2026-11-28T13:21:37-0600 DEBUG component=parser function=getValsFromKey event=target_key_search_started input_type=dict target_type=str
+2026-11-28T13:21:37-0600 DEBUG component=parser function=getValsFromKey event=target_key_search_started input_type=dict target_type=str
+2026-11-28T13:21:37-0600 INFO component=parser function=getValsFromKey event=target_key_match outcome=found total_matches=1
+2026-11-28T13:21:37-0600 DEBUG component=parser function=getValsFromKey event=target_key_search_started input_type=dict target_type=str
+2026-11-28T13:21:37-0600 DEBUG component=parser function=getSingleDict4MultiDocs event=multi_document_merge_started input_type=list
+2026-11-28T13:21:37-0600 INFO component=parser function=getSingleDict4MultiDocs event=multi_document_merge_completed documents_processed=2 output_key_count=2
+2026-11-28T13:24:26-0600 DEBUG component=scanner function=isValidUserName event=validation_started input_type=str
+2026-11-28T13:24:26-0600 INFO component=scanner function=isValidUserName event=validation_completed outcome=accepted
+2026-11-28T13:24:26-0600 DEBUG component=scanner function=isValidPasswordName event=validation_started input_type=str
+2026-11-28T13:24:26-0600 INFO component=scanner function=isValidPasswordName event=validation_completed outcome=accepted
+2026-11-28T13:24:26-0600 DEBUG component=scanner function=isValidKey event=validation_started input_type=str
+2026-11-28T13:24:26-0600 INFO component=scanner function=isValidKey event=validation_completed outcome=accepted
+2026-11-28T13:24:26-0600 DEBUG component=scanner function=checkIfValidSecret event=secret_validation_started input_type=str
+2026-11-28T13:24:26-0600 INFO component=scanner function=checkIfValidSecret event=secret_validation_completed outcome=accepted
+2026-11-28T13:24:26-0600 DEBUG component=scanner function=checkIfValidKeyValue event=key_value_validation_started input_type=str
+2026-11-28T13:24:26-0600 INFO component=scanner function=checkIfValidKeyValue event=key_value_validation_completed outcome=rejected
+2026-11-28T13:24:26-0600 DEBUG component=parser function=keyMiner event=key_search_started container_type=dict target_type=str
+2026-11-28T13:24:26-0600 DEBUG component=parser function=keyMiner event=key_search_started container_type=dict target_type=str
+2026-11-28T13:24:26-0600 DEBUG component=parser function=keyMiner event=key_search_started container_type=str target_type=str
+2026-11-28T13:24:26-0600 INFO component=parser function=keyMiner event=key_search_match outcome=found
+2026-11-28T13:24:26-0600 INFO component=parser function=keyMiner event=key_search_match outcome=found
+2026-11-28T13:24:26-0600 INFO component=parser function=keyMiner event=key_search_match outcome=found
+2026-11-28T13:24:26-0600 DEBUG component=parser function=getKeyRecursively event=recursive_key_collection_started input_type=dict depth=0
+2026-11-28T13:24:26-0600 DEBUG component=parser function=getKeyRecursively event=recursive_key_collection_started input_type=dict depth=1
+2026-11-28T13:24:26-0600 INFO component=parser function=getKeyRecursively event=recursive_key_collection_completed collected_count=2
+2026-11-28T13:24:26-0600 DEBUG component=parser function=getKeyRecursively event=recursive_key_collection_started input_type=dict depth=2
+2026-11-28T13:24:26-0600 INFO component=parser function=getKeyRecursively event=recursive_key_collection_completed collected_count=4
+2026-11-28T13:24:26-0600 INFO component=parser function=getKeyRecursively event=recursive_key_collection_completed collected_count=4
+2026-11-28T13:24:26-0600 DEBUG component=parser function=getValuesRecursively event=recursive_value_collection input_type=dict
+2026-11-28T13:24:26-0600 DEBUG component=parser function=getValuesRecursively event=recursive_value_collection input_type=dict
+2026-11-28T13:24:26-0600 DEBUG component=parser function=getValuesRecursively event=recursive_value_collection input_type=str
+2026-11-28T13:24:26-0600 INFO component=parser function=getValuesRecursively event=value_yielded value_type=str
+2026-11-28T13:24:26-0600 DEBUG component=parser function=getValuesRecursively event=recursive_value_collection input_type=list
+2026-11-28T13:24:26-0600 DEBUG component=parser function=getValuesRecursively event=recursive_value_collection input_type=dict
+2026-11-28T13:24:26-0600 DEBUG component=parser function=getValuesRecursively event=recursive_value_collection input_type=str
+2026-11-28T13:24:26-0600 INFO component=parser function=getValuesRecursively event=value_yielded value_type=str
+2026-11-28T13:24:26-0600 DEBUG component=parser function=getValsFromKey event=target_key_search_started input_type=dict target_type=str
+2026-11-28T13:24:26-0600 DEBUG component=parser function=getValsFromKey event=target_key_search_started input_type=dict target_type=str
+2026-11-28T13:24:26-0600 INFO component=parser function=getValsFromKey event=target_key_match outcome=found total_matches=1
+2026-11-28T13:24:26-0600 DEBUG component=parser function=getValsFromKey event=target_key_search_started input_type=dict target_type=str
+2026-11-28T13:24:26-0600 DEBUG component=parser function=getSingleDict4MultiDocs event=multi_document_merge_started input_type=list
+2026-11-28T13:24:26-0600 INFO component=parser function=getSingleDict4MultiDocs event=multi_document_merge_completed documents_processed=2 output_key_count=2
