@@ -14,7 +14,9 @@ import pathlib as pl
 import re
 import subprocess
 import os
+from forensic_logging import get_forensic_logger
 
+logger = get_forensic_logger("parser")
 #update basepath
 base_path = r" "
 
@@ -32,62 +34,97 @@ def checkIfWeirdYAML(yaml_script):
 
 
 def keyMiner(dic_, value):
-  '''
-  If you give a value, then this function gets the corresponding key, and the keys that call the key 
-  i.e. the whole hierarchy
-  Returns None if no value is found  
-  '''
-  if dic_ == value:
-    return [dic_]
-  elif isinstance(dic_, dict):
-    for k, v in dic_.items():
-      p = keyMiner(v, value)
-      if p:
-        return [k] + p
-  elif isinstance(dic_, list):
-    lst = dic_
-    for i in range(len(lst)):
-      p = keyMiner(lst[i], value)
-      if p:
-        return [str(i)] + p
-
-
-
-def getKeyRecursively(  dict_, list2hold,  depth_ = 0  ) :
     '''
-    gives you ALL keys in a regular/nested dictionary 
+    If you give a value, then this function gets the corresponding key, and the keys that call the key
+    i.e. the whole hierarchy
+
+    Returns None if no value is found
     '''
-    if  isinstance(dict_, dict) :
-        # for key_, val_ in sorted(dict_.items(), key=lambda x: x[0]):    
-        for key_, val_ in sorted(dict_.items(), key = lambda x: x[0] if ( isinstance(x[0], str) ) else str(x[0])  ):    
+
+    logger.debug(
+        "event=key_search_started container_type=%s target_type=%s",
+        type(dic_).__name__,
+        type(value).__name__
+    )
+
+    if dic_ == value:
+        logger.info("event=key_search_match outcome=found")
+        return [dic_]
+
+    elif isinstance(dic_, dict):
+        for k, v in dic_.items():
+            p = keyMiner(v, value)
+            if p:
+                logger.info("event=key_search_match outcome=found")
+                return [k] + p
+
+    elif isinstance(dic_, list):
+        lst = dic_
+        for i in range(len(lst)):
+            p = keyMiner(lst[i], value)
+            if p:
+                logger.info("event=key_search_match outcome=found")
+                return [str(i)] + p
+
+    logger.info("event=key_search_completed outcome=not_found")
+
+def getKeyRecursively(dict_, list2hold, depth_=0):
+    '''
+    gives you ALL keys in a regular/nested dictionary
+    '''
+
+    logger.debug(
+        "event=recursive_key_collection_started input_type=%s depth=%s",
+        type(dict_).__name__,
+        depth_
+    )
+
+    if isinstance(dict_, dict):
+        for key_, val_ in sorted(
+            dict_.items(),
+            key=lambda x: x[0] if isinstance(x[0], str) else str(x[0])
+        ):
             if isinstance(val_, dict):
-                list2hold.append( (key_, depth_) )
-                depth_ += 1 
-                getKeyRecursively( val_, list2hold,  depth_ ) 
+                list2hold.append((key_, depth_))
+                depth_ += 1
+                getKeyRecursively(val_, list2hold, depth_)
+
             elif isinstance(val_, list):
                 for listItem in val_:
-                        if( isinstance( listItem, dict ) ):
-                            list2hold.append( (key_, depth_) )
-                            depth_ += 1 
-                            getKeyRecursively( listItem, list2hold,  depth_ )     
-            else: 
-                list2hold.append( (key_, depth_) ) 
-    #print(list2hold)               
+                    if isinstance(listItem, dict):
+                        list2hold.append((key_, depth_))
+                        depth_ += 1
+                        getKeyRecursively(listItem, list2hold, depth_)
 
-def getValuesRecursively(  dict_   ) :
+            else:
+                list2hold.append((key_, depth_))
+
+    logger.info(
+        "event=recursive_key_collection_completed collected_count=%s",
+        len(list2hold)
+    )
+
+def getValuesRecursively(dict_):
     '''
-    gives you ALL values in a regular/nested dictionary 
+    gives you ALL values in a regular/nested dictionary
     '''
-    if  isinstance(dict_, dict) :
+
+    logger.debug(
+        "event=recursive_value_collection input_type=%s",
+        type(dict_).__name__
+    )
+
+    if isinstance(dict_, dict):
         for val_ in dict_.values():
-            yield from getValuesRecursively(val_) 
-            #print(val_)
+            yield from getValuesRecursively(val_)
+
     elif isinstance(dict_, list):
         for v_ in dict_:
             yield from getValuesRecursively(v_)
-            #print(v_)
-    else: 
-        yield dict_ 
+
+    else:
+        logger.info("event=value_yielded value_type=%s", type(dict_).__name__)
+        yield dict_
 
 
 def checkIfValidK8SYaml(path2yaml):
@@ -107,24 +144,37 @@ def checkIfValidK8SYaml(path2yaml):
             val2ret = True 
     return val2ret
 
-
-
-def getValsFromKey(dict_, target, list_holder  ):
+def getValsFromKey(dict_, target, list_holder):
     '''
-    If you give a key, then this function gets the corresponding values 
-    Multiple values are returned if there are keys with the same name  
-    '''    
-    if ( isinstance( dict_, dict ) ):
+    If you give a key, then this function gets the corresponding values
+    Multiple values are returned if there are keys with the same name
+    '''
+
+    logger.debug(
+        "event=target_key_search_started input_type=%s target_type=%s",
+        type(dict_).__name__,
+        type(target).__name__
+    )
+
+    if isinstance(dict_, dict):
         for key, value in dict_.items():
-            # print( key, len(key) , target, len( target ), value  )
+
             if key == target:
-                list_holder.append( value )
-            else: 
+                list_holder.append(value)
+
+                logger.info(
+                    "event=target_key_match outcome=found total_matches=%s",
+                    len(list_holder)
+                )
+
+            else:
                 if isinstance(value, dict):
                     getValsFromKey(value, target, list_holder)
+
                 elif isinstance(value, list):
                     for ls in value:
                         getValsFromKey(ls, target, list_holder)
+
 
 def checkIfValidHelm(path_script):
     val_ret = False 
@@ -360,57 +410,62 @@ def show_line_for_paths(  filepath, key): #key_jsonpath_mapping is a global dict
                    
     return lines
 
+def getSingleDict4MultiDocs(lis_dic):
 
+    logger.debug(
+        "event=multi_document_merge_started input_type=%s",
+        type(lis_dic).__name__
+    )
 
-def getSingleDict4MultiDocs( lis_dic ):
-    dict2ret = {} 
-    key_lis  = []
-    counter  = 0 
+    dict2ret = {}
+    key_lis = []
+    counter = 0
+
     for dic in lis_dic:
-        # print(dic)
-        # print('='*100) dic = dic[0]
-        # print("----DIC---")
-        # print(dic)
-        # print("----DIC---")
-        if( isinstance(dic, list) ): 
+
+        if isinstance(dic, list):
             '''
             to tackle YAMLs that are Ansible YAMLs and not K8S YAMLS
             '''
             dic = dic[0]
-            
+
         '''
-        the algorithm is if there are keys with similar names 
-        then add a suffix to differentiate between keys for 
-        multiple docs in a single YAML 
+        the algorithm is if there are keys with similar names
+        then add a suffix to differentiate between keys for
+        multiple docs in a single YAML
         '''
-        # print(dic) 
+
         '''
-        to handle Nones 
+        to handle Nones
         '''
 
         """ the algorithm doesn't check the keys with suffix for misconfigurations"""
 
-        # if (dic is not None) and isinstance(dic, dict):
-        #     keys4dic = list(dic.keys())
-        #     for k_ in keys4dic:
-        #         dict2ret[k_] = dic[k_]
+        if ((dic is None) == False) and (isinstance(dic, dict)):
+            keys4dic = list(dic.keys())
 
-        if ( (dic is None) == False  ) and (isinstance(dic, dict ) ):
-            keys4dic = list(dic.keys()) 
-            for k_ in keys4dic: 
+            for k_ in keys4dic:
                 if k_ in key_lis:
-                    dict2ret[k_ + constants.DOT_SYMBOL + constants.YAML_DOC_KW + str(counter)] = dic[k_]
+                    dict2ret[
+                        k_ + constants.DOT_SYMBOL +
+                        constants.YAML_DOC_KW +
+                        str(counter)
+                    ] = dic[k_]
+
                 else:
-                    key_lis.append( k_ )
-                    dict2ret[k_] = dic[k_] 
-            counter += 1 
-            #print(dict2ret) 
-    # print("-----In Single Dict 4 multiple docs---")
-    # yaml = ruamel.yaml.YAML()
-    # yaml.dump(dict2ret, sys.stdout)
-    # print("-----")
-        
+                    key_lis.append(k_)
+                    dict2ret[k_] = dic[k_]
+
+            counter += 1
+
+    logger.info(
+        "event=multi_document_merge_completed documents_processed=%s output_key_count=%s",
+        counter,
+        len(dict2ret)
+    )
+
     return dict2ret
+
 
 
 if __name__=='__main__':

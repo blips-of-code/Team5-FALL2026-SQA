@@ -1,0 +1,25 @@
+Running Software Forensics Demo
+========================================
+1. scanner.isValidUserName
+True
+2. scanner.isValidPasswordName
+True
+3. scanner.isValidKey
+True
+4. scanner.checkIfValidSecret
+True
+5. scanner.checkIfValidKeyValue
+False
+6. parser.keyMiner
+['a', 'b', 'value']
+7. parser.getKeyRecursively
+[('a', 0), ('b', 1), ('c', 1), ('d', 2)]
+8. parser.getValuesRecursively
+['value', 'x']
+9. parser.getValsFromKey
+['value']
+10. parser.getSingleDict4MultiDocs
+{'a': 1, 'b': 2}
+========================================
+Forensic demo completed.
+See forensic-results/forensic.log for forensic records.
